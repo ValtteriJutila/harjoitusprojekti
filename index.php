@@ -1,24 +1,36 @@
 
 <?php
 
-require_once "php/tietokantayhteys.php";
+require_once "php/tietokantayhteys.php"; // Ladataan tietokantayhteys toisesta PHP-tiedostosta.
+
+//harjoituksen poistaminen
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["poista_id"])) {
+    $id = (int) $_POST["poista_id"];
+    $sql = "DELETE FROM harjoitukset WHERE id = ?";
+    $stmt = $yhteys->prepare($sql);
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+    $stmt->close();
+    header("Location: index.php");
+    exit;
+}
 
 // Harjoituksen lisääminen
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
+if ($_SERVER["REQUEST_METHOD"] === "POST") { // Tarkistetaan, onko käyttäjä lähettänyt lomakkeen POST-menetelmällä.
 
-    $nimi = trim($_POST["nimi"]);
+    $nimi = trim($_POST["nimi"]); // Haetaan lomakkeesta käyttäjän syöttämät tiedot ja tallennetaan ne muuttujiin.
     $paivamaara = $_POST["paivamaara"];
     $kesto = (int) $_POST["kesto"];
     $kommentti = trim($_POST["kommentti"]);
 
-    if ($nimi !== "" && $paivamaara !== "" && $kesto > 0) {
-
+    if ($nimi !== "" && $paivamaara !== "" && $kesto > 0) { // Tarkistetaan, että pakolliset tiedot on annettu ja kesto on suurempi kuin 0.
+ 
         $sql = "insert into harjoitukset
                 (nimi, paivamaara, kesto, kommentti)
                 VALUES (?, ?, ?, ?)";
 
-        $stmt = $yhteys->prepare($sql);
-        $stmt->bind_param("ssis", $nimi, $paivamaara, $kesto, $kommentti);
+        $stmt = $yhteys->prepare($sql); // Valmistellaan SQL-kysely tietokantayhteyden avulla.
+        $stmt->bind_param("ssis", $nimi, $paivamaara, $kesto, $kommentti); // Liitetään käyttäjän tiedot SQL-kyselyn kysymysmerkkeihin.
 
         $stmt->execute();
         $stmt->close();
@@ -73,12 +85,19 @@ $tulos = $yhteys->query($sql);
 
     <h2>Tallennetut harjoitukset</h2>
 
-    <?php if ($tulos->num_rows > 0): ?>
+    <?php if ($tulos->num_rows > 0): ?> 
 
-        <?php while ($harjoitus = $tulos->fetch_assoc()): ?>
+        <?php
+        // Haetaan harjoitukset yksi kerrallaan ja näytetään ne sivulla.
+        ?>
+
+        <?php while ($harjoitus = $tulos->fetch_assoc()): ?> 
 
             <div>
-                <h3><?php echo htmlspecialchars($harjoitus["nimi"]); ?></h3>
+                <?php
+                // käytetään htmlspecialchars xss haavoittuvuuksien vuoksi(ei pääse laittamaan haitallista syötettä
+                ?>
+                <h3><?php echo htmlspecialchars($harjoitus["nimi"]); ?></h3> 
 
                 <p>Päivämäärä:
                     <?php echo htmlspecialchars($harjoitus["paivamaara"]); ?>
@@ -91,6 +110,10 @@ $tulos = $yhteys->query($sql);
                 <p>Kommentti:
                     <?php echo htmlspecialchars($harjoitus["kommentti"]); ?>
                 </p>
+                <form method="POST" action="">
+                    <input type="hidden" name="poista_id" value="<?php echo $harjoitus["id"]; ?>">
+                    <button type="submit">Poista harjoitus</button>
+                </form>
             </div>
 
             <hr>
