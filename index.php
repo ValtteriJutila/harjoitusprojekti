@@ -58,6 +58,7 @@ $tulos = $yhteys->query($sql);
 <body>
 
     <h1>Treenipäiväkirja</h1>
+    <link rel="stylesheet" href="css/style.css">
 
     <h2>Lisää harjoitus</h2>
 
@@ -110,11 +111,11 @@ $tulos = $yhteys->query($sql);
                 <p>Kommentti:
                     <?php echo htmlspecialchars($harjoitus["kommentti"]); ?>
                 </p>
-                <form method="POST" action="">
+                <form method="POST" action="" class="poistolomake">
                     <input type="hidden" name="poista_id" value="<?php echo $harjoitus["id"]; ?>">
                     <button type="submit">Poista harjoitus</button>
                 </form>
-            </div>
+            </div class="harjoitus">
 
             <hr>
 

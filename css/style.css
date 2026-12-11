@@ -1,0 +1,86 @@
+
+/* Sivun perus tyylit */
+body {
+    background-color: #2b2d33;
+    color: #f9fafb;
+    font-family: 'Times New Roman', Times, serif;
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* Otsikot */
+h1 {
+    color: #10b4c0;
+    text-align: center;
+    font-size: 32px;
+}
+
+h2 {
+    color: #ffffff;
+    margin-top: 35px;
+}
+
+/* Lomakkeet */
+form,
+.harjoitus {
+    background-color: #1f2937;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+/* Tekstikentät */
+input,
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #4b5563;
+    border-radius: 7px;
+    background-color: #374151;
+    color: white;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* Painikkeet */
+button {
+    background-color: #10b981;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #059669;
+}
+
+/* Harjoituskorttien otsikot */
+.harjoitus h3 {
+    color: #26eba3;
+}
+
+/* Poistopainike */
+.poistolomake button {
+    background-color: #ff0000;
+}
+
+.poistolomake button:hover {
+    background-color: #ff0000;
+}
+
+/* Erotinviivat */
+hr {
+    border: none;
+    border-top: 5px solid #374151;
+}
